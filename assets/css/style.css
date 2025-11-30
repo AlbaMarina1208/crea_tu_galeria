@@ -1,0 +1,311 @@
+/* ========= RESET BÁSICO ========= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========= ESTILOS GENERALES ========= */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #f0f4ff, #fdfdfd);
+    color: #1f2933;
+    min-height: 100vh;
+}
+
+/* ========= HEADER (STICKY) ========= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #005b99;
+    color: white;
+    padding: 18px 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+header h1 {
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+}
+
+/* ========= CONTENEDOR PRINCIPAL ========= */
+.container {
+    width: 95%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 24px 26px 28px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========= TITULOS Y TEXTOS ========= */
+h2 {
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+    color: #12365b;
+}
+
+p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* ========= FORMULARIOS ========= */
+form {
+    margin-top: 10px;
+}
+
+label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2933;
+    margin-bottom: 6px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 11px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border: 1px solid #cbd2e1;
+    background: #f9fafc;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    font-size: 0.95rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #005b99;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(0, 91, 153, 0.18);
+}
+
+/* ========= BOTONES ========= */
+button {
+    background: #005b99;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: background 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 91, 153, 0.3);
+}
+
+button:hover {
+    background: #004679;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 70, 121, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 70, 121, 0.3);
+}
+
+/* ========= LINKS ========= */
+a {
+    color: #005b99;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ========= MENSAJES DE ERROR / ÉXITO ========= */
+p[style*="color:red"] {
+    background: #fee2e2;
+    border-left: 4px solid #dc2626;
+    color: #7f1d1d !important;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+p[style*="color:green"] {
+    background: #ecfdf3;
+    border-left: 4px solid #16a34a;
+    color: #14532d !important;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+/* ========= GALERÍA ========= */
+.gallery {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+/* TARJETAS DE IMAGEN */
+.card {
+    background: #f9fafb;
+    padding: 10px 10px 14px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+    transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at top, rgba(0, 91, 153, 0.16), transparent 55%);
+    transition: opacity 0.2s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.16);
+    background: #ffffff;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    object-fit: cover;
+    max-height: 200px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    min-height: 1.2em;
+}
+
+/* Botón eliminar dentro de la card */
+.card form button {
+    margin-top: 6px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    background: #dc2626;
+    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.35);
+}
+
+.card form button:hover {
+    background: #b91c1c;
+}
+
+/* ========= TABLAS (PANEL ADMIN) ========= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background: #0b4f82;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #f3f4f6;
+}
+
+tr:nth-child(odd) td {
+    background: #ffffff;
+}
+
+tr:hover td {
+    background: #e5f2ff;
+}
+
+/* ========= INFO DE USUARIO / ADMIN ========= */
+.container > p strong {
+    font-weight: 700;
+}
+
+.container > p {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        width: 94%;
+        padding: 18px 16px 20px;
+        margin-top: 20px;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 1.3rem;
+    }
+}
